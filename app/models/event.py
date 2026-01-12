@@ -21,7 +21,6 @@ class Event(Base):
 class RSVP(Base):
     __tablename__ = "rsvps"
     id = Column(Integer, primary_key=True, index=True) 
-    
     event_id = Column(Integer, ForeignKey("events.id"), nullable=False)
     name = Column(String, nullable=False)
     email = Column(String, nullable=False)
