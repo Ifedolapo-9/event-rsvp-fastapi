@@ -20,7 +20,9 @@ def create_access_token(email: str, expires_delta: Optional[timedelta] = None) -
         expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     else:
         expire = datetime.now(timezone.utc) + expires_delta
-    payload = {'sub': email, 'exp': expire}
+    # payload = {'sub': email, 'exp': expire}
+
+    payload = {"sub":rsvp.email}
     token = jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
     return token
 

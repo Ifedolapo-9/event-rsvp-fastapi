@@ -26,6 +26,13 @@ def create_rsvp(db: Session, event_id: int, rsvp_data: RSVPCreate):
     db.refresh(rsvp)
     return rsvp
 
+def create_signup_rsvp(db: Session, rsvp_data: RSVPCreate):
+    rsvp = RSVP(name=rsvp_data.name, email=rsvp_data.email)
+    db.add(rsvp)
+    db.commit()
+    db.refresh(rsvp)
+    return rsvp
+
 
 def get_event_rsvps(db: Session, event_id: int):
     event = db.query(Event).filter(Event.id == event_id).first()

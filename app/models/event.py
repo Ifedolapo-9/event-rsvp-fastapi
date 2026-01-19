@@ -10,7 +10,7 @@ class Event(Base):
     description = Column(String, nullable=False)
     date = Column(String, nullable=False)
     location = Column(String, nullable=False)
-    flyer_filename = Column(String, nullable=True)
+    flyer_filename = Column(String, nullable=True) 
     
     rsvps = relationship(
         "RSVP",

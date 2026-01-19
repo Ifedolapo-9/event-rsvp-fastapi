@@ -12,8 +12,8 @@ class EventCreate(BaseModel):
 
 class EventResponse(EventCreate):
     id: int
-    flyer_path: Optional[str]
-    created_at: datetime
+    flyer_filename: str | None
+    # created_at: datetime
 
     class Config:
         from_attributes = True
